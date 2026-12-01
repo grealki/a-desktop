@@ -1280,12 +1280,12 @@ namespace CapriDesktop
             return found;
         }
 
-        private Uri Address(string address)
+        internal Uri Address(string address)
         {
             Uri uri;
             if (!Uri.TryCreate(address, UriKind.Absolute, out uri) || uri.UserInfo.Length != 0 || uri.Fragment.Length != 0) throw new BrainException("The update download address is invalid.");
             if (local && uri.IsLoopback && uri.Scheme == Uri.UriSchemeHttp) return uri;
-            if (uri.Scheme != Uri.UriSchemeHttps || !uri.IsDefaultPort || uri.Host != "github.com" || !uri.AbsolutePath.StartsWith("/lachydotmcg/capri-desktop/releases/download/", StringComparison.Ordinal)) throw new BrainException("The update download address is invalid.");
+            if (uri.Scheme != Uri.UriSchemeHttps || !uri.IsDefaultPort || uri.Host != "github.com" || !uri.AbsolutePath.StartsWith("/grealki/a-desktop/releases/download/", StringComparison.Ordinal)) throw new BrainException("The update download address is invalid.");
             return uri;
         }
 
@@ -3223,13 +3223,28 @@ namespace CapriDesktop
         internal static Release FetchLatestRelease()
         {
             ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;
-            HttpWebRequest request = (HttpWebRequest)WebRequest.Create("https://api.github.com/repos/lachydotmcg/capri-desktop/releases/latest");
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create("https://api.github.com/repos/grealki/a-desktop/releases/latest");
             request.UserAgent = "Capri-Desktop";
             request.Accept = "application/vnd.github+json";
             request.Timeout = 10000;
             request.ReadWriteTimeout = 10000;
-            using (WebResponse response = request.GetResponse())
-            using (Stream body = response.GetResponseStream()) return ParseRelease(body);
+            try
+            {
+                using (WebResponse response = request.GetResponse())
+                using (Stream body = response.GetResponseStream()) return ParseRelease(body);
+            }
+            catch (WebException error)
+            {
+                HttpWebResponse missing = error.Response as HttpWebResponse;
+                if (missing != null)
+                {
+                    using (missing)
+                    {
+                        if (missing.StatusCode == HttpStatusCode.NotFound) return null;
+                    }
+                }
+                throw;
+            }
         }
 
         internal static Release ParseRelease(Stream body) { return (Release)new DataContractJsonSerializer(typeof(Release)).ReadObject(body); }
@@ -3269,6 +3284,13 @@ namespace CapriDesktop
             updateItem.Enabled = updateFile != null;
             Version current = Assembly.GetExecutingAssembly().GetName().Version;
             if (problem != null) { updateInstallAsked = false; ForgetUpdate(); mainframe.UpdateNote(problem, true); return; }
+            if (found == null)
+            {
+                updateInstallAsked = false;
+                ForgetUpdate();
+                if (asked) mainframe.UpdateNote("No Azure updates are published from this development fork.", false);
+                return;
+            }
             if (ready != null)
             {
                 bool fresh = updateFile == null || updateFile.Path != ready.Path;

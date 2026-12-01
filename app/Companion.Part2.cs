@@ -14647,7 +14647,7 @@ namespace CapriDesktop
                             if (!UpdateDue(0, now) || UpdateDue(now - 3 * TimeSpan.TicksPerHour + 1, now) || !UpdateDue(now - 3 * TimeSpan.TicksPerHour, now) || !UpdateDue(now + 1, now) || UpdateDue(now, now, 19.9, false) || !UpdateDue(now, now, 20, false) || UpdateDue(now, now, 20, true)) throw new Exception("Three-hour or startup update timing failed.");
                             checks.Add("PASS update versions, three-hour boundary, startup check and clock rollback");
                             Release release;
-                            using (MemoryStream sample = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("{\"tag_name\":\"v9.0.0\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"id\":1,\"name\":\"Capri.exe\"},{\"id\":2,\"name\":\"Capri-Setup.exe\"},{\"id\":3,\"name\":\"Capri-Setup-9.0.0.exe\",\"size\":10,\"browser_download_url\":\"https://github.com/lachydotmcg/capri-desktop/releases/download/v9.0.0/Capri-Setup-9.0.0.exe\"},{\"id\":4,\"name\":\"SHA256SUMS.txt\"}]}"))) release = ParseRelease(sample);
+                            using (MemoryStream sample = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("{\"tag_name\":\"v9.0.0\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"id\":1,\"name\":\"Capri.exe\"},{\"id\":2,\"name\":\"Capri-Setup.exe\"},{\"id\":3,\"name\":\"Capri-Setup-9.0.0.exe\",\"size\":10,\"browser_download_url\":\"https://github.com/grealki/a-desktop/releases/download/v9.0.0/Capri-Setup-9.0.0.exe\"},{\"id\":4,\"name\":\"SHA256SUMS.txt\"}]}"))) release = ParseRelease(sample);
                             ReleaseAsset installer = Updater.Installer(release);
                             ReleaseAsset sums = release.Assets[3];
                             if (installer != release.Assets[2] || installer.Size != 10 || installer.Url == null || Updater.Installer(new Release { Assets = new[] { release.Assets[0], release.Assets[1] } }) != release.Assets[1] || Updater.Installer(new Release { Assets = new[] { new ReleaseAsset { Name = "Capri-Setup-other.exe" } } }) == null || Updater.Installer(new Release { Assets = new[] { release.Assets[0], new ReleaseAsset { Name = "Capri-Setup.exe.zip" }, new ReleaseAsset { Name = "Capri-Setup/evil.exe" } } }) != null) throw new Exception("Installer asset picking failed.");
@@ -14660,7 +14660,9 @@ namespace CapriDesktop
                             release.Assets = new[] { installer, sums };
                             checks.Add("PASS release assets: plain and versioned setup names, executable filter, draft and prerelease rejection");
                             string assetAddress = installer.Url;
-                            foreach (string badAddress in new[] { "file:///Capri-Setup.exe", "http://github.com/lachydotmcg/capri-desktop/releases/download/v9/Capri-Setup.exe", "https://github.com.example.com/lachydotmcg/capri-desktop/releases/download/v9/Capri-Setup.exe", "https://github.com/another/project/releases/download/v9/Capri-Setup.exe" })
+                            System.Uri allowedAddress = updater.Address(assetAddress);
+                            if (allowedAddress.Host != "github.com" || allowedAddress.AbsolutePath != "/grealki/a-desktop/releases/download/v9.0.0/Capri-Setup-9.0.0.exe") throw new Exception("The updater didn't accept Azure's own release asset.");
+                            foreach (string badAddress in new[] { "file:///Capri-Setup.exe", "http://github.com/grealki/a-desktop/releases/download/v9/Capri-Setup.exe", "https://github.com.example.com/grealki/a-desktop/releases/download/v9/Capri-Setup.exe", "https://github.com/lachydotmcg/capri-desktop/releases/download/v9/Capri-Setup.exe", "https://github.com/another/project/releases/download/v9/Capri-Setup.exe" })
                             {
                                 installer.Url = badAddress;
                                 bool rejected = false;
@@ -14854,7 +14856,11 @@ namespace CapriDesktop
                                 CheckUpdates();
                                 finishUpdate();
                                 if (mainframe.UpdateStatus.IndexOf("latest version", StringComparison.Ordinal) < 0 || updateFile != null) throw new Exception("A manual check did not report the current version.");
-                                checks.Add("PASS manual checks ignore prereleases and report the current version without opening a page");
+                                updater.Latest = delegate { return null; };
+                                CheckUpdates();
+                                finishUpdate();
+                                if (mainframe.UpdateStatus != "No Azure updates are published from this development fork." || updateFile != null || menu.Items.Contains(updateItem)) throw new Exception("A missing Azure release did not leave the updater idle.");
+                                checks.Add("PASS manual checks ignore prereleases, report the current version and keep unpublished Azure releases idle");
                             }
                             finally
                             {
