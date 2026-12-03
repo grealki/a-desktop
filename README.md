@@ -7,17 +7,17 @@
 **Bring Capri (back lol) to life as a desktop companion!**<br>
 She sits on your windows, talks back, joins your calls, plays your games and gets into everything.
 
-<a href="https://github.com/lachydotmcg/capri-desktop/releases/latest/download/Capri-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-ff2a6d?style=for-the-badge" alt="Download for Windows"></a>
+<a href="SECURITY.md#windows-or-your-antivirus-warned-me"><img src="https://img.shields.io/badge/Azure%20Windows%20build-not%20published-777777?style=for-the-badge" alt="Azure Windows build not published"></a>
 <a href="#mac-and-linux-preview"><img src="https://img.shields.io/badge/Mac%20and%20Linux-1b1d21?style=for-the-badge" alt="Mac and Linux"></a>
 <a href="#capri-vr"><img src="https://img.shields.io/badge/Capri%20VR%20for%20Quest-7854f0?style=for-the-badge" alt="Capri VR for Meta Quest"></a>
 
-<a href="https://github.com/lachydotmcg/capri-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/lachydotmcg/capri-desktop?label=latest&color=05d9e8&style=flat-square" alt="Latest release"></a>
-<a href="https://github.com/lachydotmcg/capri-desktop/releases"><img src="https://img.shields.io/github/downloads/lachydotmcg/capri-desktop/total?color=05d9e8&style=flat-square" alt="Downloads"></a>
+<a href="https://github.com/grealki/a-desktop/releases"><img src="https://img.shields.io/badge/Azure%20development%20releases-none%20published-777777?style=flat-square" alt="No Azure development releases published"></a>
+<a href="https://github.com/grealki/a-desktop/releases"><img src="https://img.shields.io/badge/Azure%20downloads-not%20published-777777?style=flat-square" alt="Azure downloads not published"></a>
 <a href="https://discord.gg/capridesktop"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white&style=flat-square" alt="Discord"></a>
 
 [Setup guide](https://capriai.app/setup/) · [Website](https://capriai.app/) · [Help](https://capriai.app/help/) · [Support](#support)
 
-<sub>Get Capri only from [capriai.app](https://capriai.app/) or [GitHub](https://github.com/lachydotmcg/capri-desktop/releases). Copies on other sites aren't ours. Zero telemetry.</sub>
+<sub>Azure is a development fork. No Windows installer is published here yet; do not use an installer from the original Capri repository. See [Windows security and download guidance](SECURITY.md#windows-or-your-antivirus-warned-me). Zero telemetry.</sub>
 
 <sub>Inspired by jpartnma_'s TikTok video.</sub>
 
@@ -192,11 +192,11 @@ Press **Y** in the headset for her settings. Her brain and voice keys stay on yo
 <details>
 <summary><a name="getting-started-1"><img src="site/assets/presence/plugged.gif" alt="Capri glitching as she powers up" width="96" align="left"></a><h2><a name="getting-started"></a>Getting started</h2><br>Three steps, and what your PC needs<br clear="left"></summary>
 
-1. Download **[Capri-Setup.exe](https://github.com/lachydotmcg/capri-desktop/releases/latest/download/Capri-Setup.exe)** and run it
-2. In the Capri Mainframe, press **Set up her brain**, or press **Free key** to use a free NVIDIA key
+1. **No Azure Windows installer is published from this development fork yet.** Do not install the original Capri release as an Azure build. See [Windows security and download guidance](SECURITY.md#windows-or-your-antivirus-warned-me) for the safe next step.
+2. Once you have built the Azure source, open the Azure Mainframe and press **Set up her brain**, or choose a supported provider in its settings
 3. Optional: pick another voice under **VOICE** (see [Her voice](#her-voice))
 
-Get Capri only from [capriai.app](https://capriai.app/) or [GitHub](https://github.com/lachydotmcg/capri-desktop/releases). Copies on other sites aren't ours.
+Get Azure source and development updates from [this fork](https://github.com/grealki/a-desktop). No Azure installer is currently published.
 
 **Zero telemetry.** The app sends us nothing. [SECURITY.md](SECURITY.md) lists what she connects to, what the website counts, and what to do if Windows or your antivirus warns you.
 
