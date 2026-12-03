@@ -6,7 +6,7 @@ The app has no analytics, no crash reports and no usage pings. We never receive 
 
 Your settings, chats, transcripts, notes and error logs stay on your PC, in `%LOCALAPPDATA%\Capri` on Windows. Keys you save are encrypted for your Windows account. On Mac and Linux they sit unencrypted in local files that only your account can read. If you pick an Obsidian vault for her notes, they live in that vault instead, and go wherever your vault syncs.
 
-The [code is public](https://github.com/lachydotmcg/capri-desktop), so you can check all of this yourself.
+The [code is public](https://github.com/grealki/a-desktop), so you can check all of this yourself.
 
 ## What the website counts
 
@@ -21,7 +21,7 @@ The **help chat** on the website is the only place your words reach anything of 
 
 Cloudflare logging is on for the worker. If no model can answer, the worker logs the errors they gave back. Those errors aren't scrubbed, so one could repeat part of what you asked.
 
-GitHub hosts the website and the downloads. Cloudflare runs the counters and the help chat. They keep their own logs under their own privacy policies, and so does Anthropic for help chat requests. The site's fonts, scripts and pictures come from the site itself, with no third-party analytics. When you visit, your browser asks GitHub for the latest release and the changelog.
+GitHub hosts the source and any releases published by this fork. Cloudflare runs the counters and the help chat. They keep their own logs under their own privacy policies, and so does Anthropic for help chat requests. The site's fonts, scripts and pictures come from the site itself, with no third-party analytics. When you visit, your browser asks GitHub for the latest release and the changelog.
 
 ## What the app connects to
 
@@ -60,19 +60,18 @@ If Windows shows **Windows protected your PC**, stop. Do not choose **Run anyway
 
 Antivirus apps may flag desktop automation. Do not assume a detection is a false alarm. Keep antivirus enabled, and do not restore a quarantined file or add an exception unless its safety has been independently verified:
 
-1. Only download her from the [official release page](https://github.com/lachydotmcg/capri-desktop/releases/latest) or the [official website](https://capriai.app/).
-2. In PowerShell, from your download folder, run:
+1. **This development fork has no published Azure installer.** Do not download or run an installer from the original Capri repository or an unofficial mirror. Wait until an Azure release is explicitly published from this repository, or build the source yourself.
+2. When an Azure release is published, use only its asset from the [Azure fork's releases page](https://github.com/grealki/a-desktop/releases). Verify its checksum against the checksum file attached to that same release before running it.
+3. In PowerShell, from your download folder, you can check a file with:
 
    ```powershell
-   Get-FileHash -LiteralPath .\Capri-Setup.exe -Algorithm SHA256
+   Get-FileHash -LiteralPath .\Azure-Setup.exe -Algorithm SHA256
    ```
 
-3. Compare the `Hash` with the `Capri-Setup.exe` line in `SHA256SUMS.txt` on the same release. A match means you have the file we published.
+A matching checksum verifies that the file matches that release, but it does not prove the release itself is safe. Do not restore or allow a quarantined file solely because its checksum matches.
 
-Keep your antivirus on. A matching checksum verifies that the file matches that release, but it does not prove the release itself is safe. Do not restore or allow a quarantined file solely because its checksum matches.
-
-You can also build her yourself from the public code. [CONTRIBUTING.md](CONTRIBUTING.md) has what you need.
+You can also build the source yourself. [CONTRIBUTING.md](CONTRIBUTING.md) has what you need.
 
 ## Reporting a problem
 
-Tell us in the [Discord](https://discord.gg/capridesktop) or open a [GitHub issue](https://github.com/lachydotmcg/capri-desktop/issues). If it's a security hole, open a ticket in the Discord instead, so the details stay private until it's fixed.
+Open a [GitHub issue in the Azure fork](https://github.com/grealki/a-desktop/issues). For security vulnerabilities, do not post exploit details publicly; use GitHub's private vulnerability reporting if it is enabled for this repository.
