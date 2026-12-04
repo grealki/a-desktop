@@ -2205,7 +2205,7 @@ namespace CapriDesktop
         private const string DiscordPage = "https://discord.gg/capridesktop";
         private const string HelpPage = "https://capriai.app/help/";
         internal const string SupportPage = "https://ko-fi.com/lachysdev";
-        private const string IssuesPage = "https://github.com/lachydotmcg/capri-desktop/issues";
+        private const string IssuesPage = "https://github.com/grealki/a-desktop/issues";
         private const string ModRulesPage = "https://capriai.app/privacy/#mods";
         private const string GuideLine = "Follow the guide I just opened. Make your ElevenLabs key with Restrict key turned off, paste it in the box under VOICE, press Connect and pick my voice in the Voice ID box." + Brain.Stuck;
         private const string FreeKeyLine = "Sign in on that page, press Generate API Key and copy it. Then paste it in the box under BRAIN and press Connect. It's free." + Brain.Stuck;
