@@ -861,7 +861,7 @@ namespace CapriDesktop
                 if (opened != CableSetup.Page || setups != 0 || CableSetupOpen || cableSetupLine != cableLineWas) throw new Exception("A Store copy's Get VB-CABLE reached a setup: " + opened + ", " + setups + " setups.");
                 opened = null;
                 OpenPage(IssuesPage);
-                if (opened != IssuesPage) throw new Exception("Report a problem didn't open the issues page.");
+                if (opened != "https://github.com/grealki/a-desktop/issues" || opened != IssuesPage) throw new Exception("Report a problem didn't open the Azure fork issues page: " + opened);
                 OpenPage(ModRulesPage);
                 if (opened != ModRulesPage) throw new Exception("Mod rules didn't open their page.");
                 checks.Add("PASS a Store copy's Get VB-CABLE opens VB-Audio's page and starts no driver setup, and Report a problem and Mod rules open their pages");
