@@ -52,3 +52,16 @@ Last updated: 2026-11-25
 2. Continue fixing only reproducible regressions; keep provider routing and unrelated services intact.
 3. Keep development, testing and commits on `azure-dev` only. Do not modify upstream, merge into `main`, publish releases or distribute builds.
 4. Keep Gaming Co-Pilot Mode as a separate future feature unless the user asks to start it.
+
+
+## 2026-12-04 update
+
+- The current branch includes two focused commits routing the desktop **Report a problem** action to this Azure fork's issue tracker:
+  - `32db6f0dae5af3841fe4e6a49c5b7eab3f26e039`: change `IssuesPage` in `app/Capri.cs` from the original Capri repository to `https://github.com/grealki/a-desktop/issues`.
+  - `b8d619c60973671233f77a1999af8dd492bfa885`: strengthen the packaged-app smoke assertion in `app/Companion.Part2.cs` to require the exact Azure fork issue URL.
+- `app/Capri.cs` remains canonical source: `ci/build-windows.ps1` lists it directly in the `csc.exe` source inputs, alongside `app/Companion.Part2.cs`.
+- The two Contents API commits were pushed in quick succession. Their first CI/smoke runs were cancelled during checkout by the newer push; the CI log's later package-marker step then ran without the checkout/build outputs and failed because `ci/test-package-marker.ps1` was not present. This is a cancellation/race artifact, **not evidence of a source or package-marker regression**. The second commit's final tree still needs a clean CI/smoke run.
+- The most recent completed application CI before these two commits is [47053325049](https://github.com/grealki/a-desktop/actions/runs/47053325049), successful on `40e3add6`. The latest completed full smoke is [46591445328](https://github.com/grealki/a-desktop/actions/runs/46591445328), successful on `ab827891` with **1186 PASS / 53 LIMIT / 0 FAIL / 0 SKIP**.
+- The separate updater isolation remains in place: update checks and installer URL validation accept only the Azure fork's release assets. No Azure release or build has been published.
+- Remaining original-project links in `app/VoicePack.cs`, `app/Ears.cs`, the setup/help website constants and some README content are not redirected to nonexistent Azure assets. Voice and wake-word pack hosting needs replacement assets before it can be safely migrated. The separate mod-directory service remains untouched.
+- No upstream writes, fork `main` changes, merges, releases or build distribution occurred. Continue to work only on `azure-dev`.
