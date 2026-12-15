@@ -15,7 +15,7 @@ She sits on your windows, talks back, joins your calls, plays your games and get
 <a href="https://github.com/grealki/a-desktop/releases"><img src="https://img.shields.io/badge/Azure%20downloads-not%20published-777777?style=flat-square" alt="Azure downloads not published"></a>
 <a href="https://discord.gg/capridesktop"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white&style=flat-square" alt="Discord"></a>
 
-[Setup guide](https://capriai.app/setup/) · [Website](https://capriai.app/) · [Help](https://capriai.app/help/) · [Support](#support)
+[Azure security and download guidance](SECURITY.md#windows-or-your-antivirus-warned-me) · [Build from source](CONTRIBUTING.md) · [Support](#support)
 
 <sub>Azure is a development fork. No Windows installer is published here yet; do not use an installer from the original Capri repository. See [Windows security and download guidance](SECURITY.md#windows-or-your-antivirus-warned-me). Zero telemetry.</sub>
 
