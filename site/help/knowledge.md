@@ -1,5 +1,7 @@
 # Capri help: knowledge base
 
+> **Azure development fork notice:** This knowledge base is inherited from Capri and many instructions do not apply to Azure. Azure has no published Windows installer. Never direct users to download or run `Capri-Setup.exe` or an installer from the original Capri repository. For Azure, use only a future release published by `grealki/a-desktop`, or build the source yourself. If asked about Windows installation or updates before an Azure release exists, explain that no Azure installer is available.
+
 Plain answers for setting up and using Capri. The Help page (site/help/index.html) is made from this file, and the support chat on the website answers from it.
 
 Written for Capri 0.8.5 on Windows, with separate sections for the Mac and Linux preview. If you're on 0.6.2 or older, some labels differ: see "Older versions" near the end.
@@ -47,7 +49,7 @@ A mic is only needed for voice chat.
 
 ### Where do I get it?
 - Website: https://capriai.app/
-- Windows: Capri-Setup.exe
+- Windows: No Azure installer is published yet.
 - Mac (Apple Silicon): Capri-mac-apple-silicon.zip
 - Mac (Intel): Capri-mac-intel.zip
 - Linux: Capri-linux-x64.AppImage (one file, from 0.8.4) or Capri-linux-x64.tar.gz
@@ -77,7 +79,7 @@ Press Y in the headset to open her settings. Her brain and voice keys stay on th
 ## 2. Install on Windows
 
 ### Steps
-1. Download Capri-Setup.exe from the website.
+1. Azure has no published Windows installer yet. Do not use the original Capri installer or its releases.
 2. Open it.
 3. If Windows shows a security warning, stop. Do not choose "Run anyway"; verify the publisher and download source first.
 4. In the "Install Capri" window, press Install Capri.
@@ -131,7 +133,7 @@ Detection names and categories are not proof that a file is safe or unsafe. Do n
 On VirusTotal, a few of about 70 engines flagging Capri.exe or Capri-Setup.exe is the same kind of detection. People have seen Bkav Pro (W32.Malware), SecureAge (Malicious) and Trapmine (Suspicious.low.ml.score). The SHA256 check below tells you whether your file is the one on the release page.
 
 ### My browser won't download it
-- Opera "Failed - Insufficient permissions" (French: "Échec - Autorisations insuffisantes"): try another browser like Chrome or Edge, or download it from https://github.com/lachydotmcg/capri-desktop/releases/latest.
+- Opera "Failed - Insufficient permissions" (French: "Échec - Autorisations insuffisantes"): this inherited Capri download workaround does not apply to Azure. Do not use the original Capri release.
 - On a phone you may see a "dangerous download" warning. Capri doesn't run on phones. Download it on your PC.
 
 ### How do I check my download is the real one?
@@ -1630,10 +1632,10 @@ Updates are checked against their checksum and signature before they run.
 A package manager installed her, so update with it: winget, Scoop, Chocolatey or pacman, whichever she names. Her own updater stays out of its way. Installing Capri-Setup.exe from the website by hand turns her own updater back on.
 
 ### "Windows couldn't verify the update signature. It won't run." or "The update checksum doesn't match. It won't run."
-The update was blocked to keep you safe. Download the latest Capri-Setup.exe from the website and run it. Your settings and notes stay.
+The update was blocked to keep you safe. Do not bypass the warning or install an original Capri build. Azure has no published Windows installer yet; wait for an Azure release or build the source yourself.
 
 ### I'm on an old version (like 0.5.0) and it won't update
-Download the latest Capri-Setup.exe from the website and run it. It installs over the old one.
+Azure has no published Windows installer yet. Do not install an original Capri build over Azure. Wait for an Azure release or build the source yourself.
 
 ### "Capri updated but couldn't restart. Open her from the Start menu."
 The update worked. Open Capri from the Start menu.
@@ -1916,7 +1918,7 @@ Then check the exact message, your Capri version (top of the Mainframe), and the
 - "Quit Capri from her tray menu, then install again.": quit Capri first.
 - Windows 7, 8 or 32-bit Windows: not supported. Capri needs Windows 10 or 11, 64-bit.
 - Capri vanished after installing, or the shortcut doesn't work: check your antivirus notification and leave any flagged file quarantined. Do not restore it or create an exception unless its safety has been independently verified.
-- An "authorization" or permission error while installing: Capri doesn't need admin rights. Run Capri-Setup.exe from your Downloads folder only if your browser and security software have not flagged it. If either blocks it, leave it blocked and ask a trusted adult or administrator to review the warning. Still failing? Post a screenshot of the exact message in the Discord.
+- An "authorization" or permission error while installing: these inherited Capri installer instructions do not apply to Azure. Azure has no published Windows installer yet. Do not run an original Capri installer; wait for an Azure release or build the source yourself.
 - The installer "disappeared": work out which happened. The browser download failed, the file vanished after it downloaded, the installer opened and closed, or Capri opened and closed. They have different fixes. One "permissions" problem was really Opera's download failing while Bitdefender quarantined the browser's cache.
 - For a real antivirus detection, note the antivirus, the exact detection name, the file's path and where you downloaded it, and post them in the Discord. Don't turn your antivirus off.
 - "Installing the local speech model" is taking a while: it's about 316 MB. Wait, or press Skip and get it later with Get free voice under VOICE.
@@ -2072,9 +2074,9 @@ If her settings file itself can't be read, like a damaged settings.json, she sta
 - A watch missed something: it checks still pictures a few seconds apart. Keep the thing visible, use a seeing brain, and ask for a repeating watch if you want more than one alert.
 
 ### Updates
-- "Windows couldn't verify the update signature. It won't run.": download the latest Capri-Setup.exe from the website and install it. Don't try to get around the check. The cause isn't known yet, so tell us your Windows and Capri versions in the Discord.
+- "Windows couldn't verify the update signature. It won't run.": stop. Do not bypass the signature check or install an original Capri build. Azure has no published Windows installer yet.
 - "Couldn't check for updates." or "Couldn't download the update.": check your internet. She tries again in 3 hours.
-- Old version won't update: install the latest Capri-Setup.exe over it.
+- Old version won't update: Azure has no published Windows installer yet. Do not install an original Capri build over Azure.
 
 ### Still stuck?
 Right-click her > Help > Copy error details, then ask in the Discord: https://discord.gg/capridesktop
