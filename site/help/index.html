@@ -70,11 +70,12 @@
       <section id="install" class="step">
         <h2>Install</h2>
         <h3>Windows <small>10 or 11, 64-bit</small></h3>
+        <p class="note"><b>This Azure development fork has no published Windows installer.</b> Do not download or run the original Capri installer. Wait for an Azure release or build the source yourself.</p>
         <ol class="moves">
           <li><span class="download inline" aria-disabled="true">Azure installer not published</span></li>
-          <li>Open <code>Capri-Setup.exe</code></li>
+          <li>Do not open <code>Capri-Setup.exe</code>; it belongs to the original Capri project, not Azure.</li>
           <li>“Windows protected your PC”? Stop. Do not choose <b>Run anyway</b> or disable SmartScreen; verify the publisher and download source first.</li>
-          <li><b>Install Capri</b></li>
+          <li>No Azure installation step is available until an Azure release is published.</li>
           <li>“Installing the local speech model”: her free voice, about 316 MB. <b>Skip</b> gets it later</li>
         </ol>
         <dl class="keys">
@@ -86,11 +87,8 @@
         </dl>
         <p class="note">If Windows or your antivirus warns you, stop. Do not choose Run anyway, disable SmartScreen, restore a quarantined file or add an exception just because the download came from this site or GitHub. Verify the publisher and source independently; a matching checksum confirms the file matches a release, but does not prove that the release is safe. The code is open on <a href="https://github.com/lachydotmcg/capri-desktop" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
 
-        <h3 id="checksum">Check your download</h3>
-        <ol class="moves">
-          <li>Open PowerShell in Downloads, run <code>Get-FileHash Capri-Setup.exe</code></li>
-          <li>Match it with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/lachydotmcg/capri-desktop/releases/latest" target="_blank" rel="noopener noreferrer">release page</a></li>
-        </ol>
+        <h3 id="checksum">Check an Azure download</h3>
+        <p class="note">No Azure installer or checksum file has been published yet. When an Azure release is available, verify its asset against the checksum provided with that same release. Do not use the original Capri project's checksum file for Azure.</p>
 
         <h3 id="mac">Mac <small>preview, macOS 15+</small></h3>
         <ol class="moves">
