@@ -53,7 +53,7 @@ A mic is only needed for voice chat.
 - Mac (Apple Silicon): Capri-mac-apple-silicon.zip
 - Mac (Intel): Capri-mac-intel.zip
 - Linux: Capri-linux-x64.AppImage (one file, from 0.8.4) or Capri-linux-x64.tar.gz
-- All files: https://github.com/lachydotmcg/capri-desktop/releases/latest
+- Original Capri project files only (not Azure builds): https://github.com/lachydotmcg/capri-desktop/releases/latest
 
 ### How do I install Capri VR? (0.8.3)
 Capri Room is her mixed-reality version for Meta Quest 3 and 3S, made by fadievr. She walks around your real room and sits on your furniture. Do Space Setup first (Settings > Physical Space > Space Setup) so she knows where your floor, tables, couches and beds are.
