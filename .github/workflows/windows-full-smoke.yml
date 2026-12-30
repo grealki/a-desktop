@@ -1,4 +1,5 @@
-name: Windows full smoke
+# Kept on azure-dev: GitHub scheduled workflows only run from the repository default branch.
+name: Azure Windows full smoke
 
 on:
   push:
@@ -9,8 +10,6 @@ on:
       - app/**
       - ci/**
   workflow_dispatch:
-  schedule:
-    - cron: '0 2 * * *'
 
 concurrency:
   group: windows-full-smoke-azure-${{ github.ref }}
